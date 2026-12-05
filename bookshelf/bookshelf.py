@@ -38,6 +38,13 @@ class Bookshelf:
         book.mark_as_read()
         print(f"You finished reading '{book.title}'.")
 
+    def delete_book(self, index):
+        if index < 1 or index > len(self.books):
+            print("Invalid book number.")
+            return
+        deleted_book = self.books.pop(index - 1)
+        print(f"Deleted {deleted_book.title} from {self.name}")
+
 bookshelf_1 = Bookshelf("Sci-fi Clasics")
 
 bookshelf_1.show_catalog()
@@ -53,3 +60,6 @@ bookshelf_1.add_book(book_3)
 bookshelf_1.show_catalog()
 bookshelf_1.read_book(1)
 bookshelf_1.read_book(99)
+
+bookshelf_1.delete_book(2)
+bookshelf_1.show_catalog()
