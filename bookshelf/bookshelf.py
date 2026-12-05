@@ -64,21 +64,28 @@ class Reader:
     def delete_book(self, index):
         self.shelf.delete_book(index)
 
-bookshelf_1 = Bookshelf("Sci-fi Clasics")
+    def recommend_book(self, title, other_reader):
+        for book in self.shelf.books:
+            if book.title.lower() == title.lower():
+                recommended_book = Book(book.title, book.author, book.pages)
+                other_reader.shelf.add_book(recommended_book)
+                print(f'{self.name} recommended {book.title} to {other_reader.name}')
+                return
 
-bookshelf_1.show_catalog()
+        print(f"{self.name} doesn't have '{title}' in their shelf.")
 
-book_1 = Book('1984', 'George Orwell', 328)
-book_2 = Book('Brave New World', 'Aldous Huxley', 288)
-book_3 = Book('We', 'Yevgeny Zamyatin', 240)
+alice = Reader("Alice")
+bob = Reader("Bob")
 
-bookshelf_1.add_book(book_1)
-bookshelf_1.add_book(book_2)
-bookshelf_1.add_book(book_3)
+alice.add_new_book("1984", "George Orwell", 328)
+alice.add_new_book("Dune", "Frank Herbert", 412)
+alice.read_book(1)
+alice.check_shelf()
 
-bookshelf_1.show_catalog()
-bookshelf_1.read_book(1)
-bookshelf_1.read_book(99)
+alice.recommend_book("1984", bob)
+alice.recommend_book("Harry Potter", bob)
 
-bookshelf_1.delete_book(2)
-bookshelf_1.show_catalog()
+bob.check_shelf()
+bob.read_book(1)
+bob.delete_book(1)
+bob.check_shelf()
