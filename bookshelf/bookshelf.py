@@ -1,0 +1,47 @@
+class Book:
+    def __init__(self, title, author, pages):
+        self.title = title
+        self.author = author
+        self.pages = pages
+        self.read = False
+
+    def mark_as_read(self):
+        self.read = True
+
+    def __str__(self):
+        status = "Read" if self.read else "Unread"
+        return f'[{status:<6}] Title: {self.title:<22} | Author: {self.author:<15} ({self.pages} pgs)'
+
+class Bookshelf:
+    def __init__(self, name):
+        self.name = name
+        self.books = []
+
+    def add_book(self, book):
+        self.books.append(book)
+
+    def show_catalog(self):
+        if len(self.books) == 0:
+            print(f"The bookshelf '{self.name}' is empty.\n")
+            return
+
+        print(f'=== Catalog: {self.name} ===')
+        for index, book in enumerate(self.books, 1):
+            print(f'{index}. {book}')
+
+
+bookshelf_1 = Bookshelf("Sci-fi Clasics")
+
+bookshelf_1.show_catalog()
+
+book_1 = Book('1984', 'George Orwell', 328)
+book_2 = Book('Brave New World', 'Aldous Huxley', 288)
+book_3 = Book('We', 'Yevgeny Zamyatin', 240)
+
+bookshelf_1.add_book(book_1)
+bookshelf_1.add_book(book_2)
+bookshelf_1.add_book(book_3)
+
+book_1.mark_as_read()
+
+bookshelf_1.show_catalog()
