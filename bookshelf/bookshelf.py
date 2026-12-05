@@ -29,6 +29,14 @@ class Bookshelf:
         for index, book in enumerate(self.books, 1):
             print(f'{index}. {book}')
 
+    def read_book(self, index):
+        if index < 1 or index > len(self.books):
+            print("Invalid book number.")
+            return
+
+        book = self.books[index - 1]
+        book.mark_as_read()
+        print(f"You finished reading '{book.title}'.")
 
 bookshelf_1 = Bookshelf("Sci-fi Clasics")
 
@@ -42,6 +50,6 @@ bookshelf_1.add_book(book_1)
 bookshelf_1.add_book(book_2)
 bookshelf_1.add_book(book_3)
 
-book_1.mark_as_read()
-
 bookshelf_1.show_catalog()
+bookshelf_1.read_book(1)
+bookshelf_1.read_book(99)
