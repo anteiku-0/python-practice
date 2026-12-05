@@ -45,6 +45,25 @@ class Bookshelf:
         deleted_book = self.books.pop(index - 1)
         print(f"Deleted {deleted_book.title} from {self.name}")
 
+class Reader:
+    def __init__(self, name):
+        self.name = name
+        self.shelf = Bookshelf(self.name)
+
+    def add_new_book(self, title, author, pages):
+        new_book = Book(title, author, pages)
+        self.shelf.add_book(new_book)
+        print(f"{self.name} added '{title}'")
+
+    def check_shelf(self):
+        self.shelf.show_catalog()
+
+    def read_book(self, index):
+        self.shelf.read_book(index)
+
+    def delete_book(self, index):
+        self.shelf.delete_book(index)
+
 bookshelf_1 = Bookshelf("Sci-fi Clasics")
 
 bookshelf_1.show_catalog()
