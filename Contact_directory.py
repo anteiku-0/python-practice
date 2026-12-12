@@ -54,7 +54,6 @@ def search_or_update_contact(dictionary, pair):
     else:
         dictionary[key] = new_value
         return f"Contact '{key}' updated!"
-    
 
 def delete_contact(dictionary, key):
     key = key.title().strip()
