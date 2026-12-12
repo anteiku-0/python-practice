@@ -23,3 +23,53 @@
 # TODO 6: Create a main menu loop that displays options (1. Add, 2. View,
 #         3. Search/Update, 4. Delete, 5. Quit), reads the user's choice,
 #         calls the matching function, and exits cleanly when they choose Quit.
+
+contacts = {
+
+}
+
+def add_contact(dictionary, pair):
+    key, value = pair
+    key = key.title().strip()
+    if key in dictionary:
+        return(f"Contact '{key}' already exists! Cannot add a new contact with this name.")
+    dictionary[key] = value
+    return f"Contact '{key}' added."
+
+def view_all_contacts(dictionary):
+    if len(dictionary) == 0:
+        return('You have no contacts to display.')
+    result = "Contact List:\n"
+    for key, value in dictionary.items():
+        result += f'{key.title().strip()}: {value}\n'
+    return result
+
+def search_or_update_contact(dictionary, pair):
+    key, new_value = pair
+    key = key.title().strip()
+    if key not in dictionary:
+        return "Contact not found"
+    elif new_value == "":
+        return f"Found {key}: {dictionary[key]}"
+    else:
+        dictionary[key] = new_value
+        return f"Contact '{key}' updated!"
+    
+
+def delete_contact(dictionary, key):
+    key = key.title().strip()
+    if key not in dictionary:
+        return "Contact not found"
+    else:
+        dictionary.pop(key)
+        return f"Contact '{key}' deleted successfully!"
+
+close_directory = False
+
+options = ("1. Add Contact", "2. View All Contacts", "3.Search/Update Contact", "4. Delete Contact", "5. Quit Directory")
+
+while close_directory != True:
+    print("please select an option by typing its number:")
+    for option in options:
+        print(option)
+    user_selection = input(">>").strip()
