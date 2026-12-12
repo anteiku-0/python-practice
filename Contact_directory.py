@@ -1,32 +1,20 @@
 # CLI Contact Directory (Dictionaries & Functions)
+import json
 
-# TODO 1: Set up an empty dictionary to store contacts, where each key is a
-#         contact's name (normalized consistently, e.g., stripped/title-cased)
-#         and its value is their phone number or contact info.
+FILE_PATH = "contacts.json"
 
-# TODO 2: Define a function to ADD a contact. Check if the name already exists
-#         in the dictionary so you don't accidentally overwrite an existing
-#         entry without warning; otherwise store the new key-value pair.
+def save_contacts(filepath, dictionary):
+    with open(filepath, "w") as file:
+        json.dump(dictionary, file, indent=4)
 
-# TODO 3: Define a function to VIEW all contacts. If the dictionary is empty,
-#         print a helpful message; otherwise loop through the key-value pairs
-#         and print them in a neatly aligned list.
+def load_contacts(filepath):
+    try:
+        with open(filepath, "r") as file:
+            return json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
 
-# TODO 4: Define a function to SEARCH or UPDATE an existing contact by name.
-#         If the name exists, show or update their info; if not, notify the
-#         user cleanly without crashing.
-
-# TODO 5: Define a function to DELETE a contact by name. Verify the contact
-#         exists before removing it, and confirm deletion (or print a not-found
-#         message).
-
-# TODO 6: Create a main menu loop that displays options (1. Add, 2. View,
-#         3. Search/Update, 4. Delete, 5. Quit), reads the user's choice,
-#         calls the matching function, and exits cleanly when they choose Quit.
-
-contacts = {
-
-}
+contacts = load_contacts(FILE_PATH)
 
 def add_contact(dictionary, pair):
     key, value = pair
@@ -78,6 +66,7 @@ while close_directory != True:
         name = input("Enter contact name: ")
         phone_number = input("Enter phone number: ")
         print(add_contact(contacts, (name, phone_number)))
+        save_contacts(FILE_PATH, contacts)
 
     elif user_selection == "2":
         print(view_all_contacts(contacts))
@@ -92,9 +81,12 @@ while close_directory != True:
                 if choice == "y":
                     new_number = input("Enter new phone number: ")
                     print(search_or_update_contact(contacts, (name, new_number)))
+                    save_contacts(FILE_PATH, contacts)
+
     elif user_selection == "4":
         name = input("Enter the name of the contact to delete: ")
         print(delete_contact(contacts, name))
+        save_contacts(FILE_PATH, contacts)
 
     elif user_selection == "5":
         print("You have exited the app.")
