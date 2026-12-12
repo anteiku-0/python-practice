@@ -47,10 +47,11 @@ def view_all_contacts(dictionary):
 def search_or_update_contact(dictionary, pair):
     key, new_value = pair
     key = key.title().strip()
+    new_value = new_value.strip()
     if key not in dictionary:
-        return "Contact not found"
-    elif new_value == "":
-        return f"Found {key}: {dictionary[key]}"
+        return "Contact not found."
+    elif new_value == "": #this conditional will catch the empty string passed in the new_value conditional
+        return f"Found {key}: {dictionary[key]}" 
     else:
         dictionary[key] = new_value
         return f"Contact '{key}' updated!"
@@ -58,7 +59,7 @@ def search_or_update_contact(dictionary, pair):
 def delete_contact(dictionary, key):
     key = key.title().strip()
     if key not in dictionary:
-        return "Contact not found"
+        return "Contact not found."
     else:
         dictionary.pop(key)
         return f"Contact '{key}' deleted successfully!"
@@ -72,3 +73,32 @@ while close_directory != True:
     for option in options:
         print(option)
     user_selection = input(">>").strip()
+
+    if user_selection == "1":
+        name = input("Enter contact name: ")
+        phone_number = input("Enter phone number: ")
+        print(add_contact(contacts, (name, phone_number)))
+
+    elif user_selection == "2":
+        print(view_all_contacts(contacts))
+
+    elif user_selection == "3":
+            name = input("Enter contact name to search: ")
+            search_result = search_or_update_contact(contacts, (name, "")) #This will trigger the update call by passing an empty string to new_value
+            print(search_result)
+
+            if search_result != "Contact not found.": #if key exists in dictionary
+                choice = input("Do you want to update this number? (y/n): ").lower().strip() 
+                if choice == "y":
+                    new_number = input("Enter new phone number: ")
+                    print(search_or_update_contact(contacts, (name, new_number)))
+    elif user_selection == "4":
+        name = input("Enter the name of the contact to delete: ")
+        print(delete_contact(contacts, name))
+
+    elif user_selection == "5":
+        print("You have exited the app.")
+        close_directory = True
+
+    else:
+        print("please select valid option or enter 5 to exit program")
