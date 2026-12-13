@@ -2,23 +2,6 @@
 import json
 from pathlib import Path
 
-# TODO 1: Import the required modules: json and Path (from pathlib).
-# Define FILE_PATH pointing to "inventory.json" in the same directory as this script
-# using Path(__file__).with_name("inventory.json").
-
-# TODO 2: Define the Product class with:
-# - __init__(self, name, price, quantity, category="General"):
-#   Clean and normalize name and category (.strip().title()), and store price (float)
-#   and quantity (int) as instance attributes.
-# - restock(self, amount): Add amount to self.quantity (validate that amount > 0).
-# - sell(self, amount): If amount <= 0 or amount > self.quantity, return False
-#   (without modifying stock). If there is enough stock, subtract amount from
-#   self.quantity and return True.
-# - to_dict(self): Return a dictionary with the keys:
-#   "name", "price", "quantity", and "category".
-# - @classmethod from_dict(cls, data): Take a dictionary loaded from JSON and
-#   return a new Product instance using cls(...).
-
 # TODO 3: Define the persistence functions:
 # - save_inventory(filepath, products): Convert the list of Product objects into
 #   a list of dictionaries (use a list comprehension with .to_dict()) and write
