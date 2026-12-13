@@ -2,8 +2,6 @@
 import json
 from pathlib import Path
 
-# TODO 4: Load the initial inventory into a variable (e.g., inventory = load_inventory(FILE_PATH)).
-
 # TODO 5: Define helper functions for the menu actions (or structure them cleanly):
 # - Add a new product (if a product with that name already exists, notify the user
 #   or ask if they want to restock it instead of creating a duplicate).
@@ -68,3 +66,8 @@ def load_inventory(filepath):
         
     except (FileNotFoundError, json.JSONDecodeError):
         return []
+
+inventory = load_inventory(FILE_PATH)
+
+def add_product(inventory):
+    pass
