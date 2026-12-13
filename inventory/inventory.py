@@ -2,14 +2,6 @@
 import json
 from pathlib import Path
 
-# TODO 3: Define the persistence functions:
-# - save_inventory(filepath, products): Convert the list of Product objects into
-#   a list of dictionaries (use a list comprehension with .to_dict()) and write
-#   it to filepath using json.dump(..., indent=4).
-# - load_inventory(filepath): Use try/except (FileNotFoundError, json.JSONDecodeError)
-#   to read filepath with json.load() and rebuild each item using Product.from_dict().
-#   If the file does not exist or is empty, return [].
-
 # TODO 4: Load the initial inventory into a variable (e.g., inventory = load_inventory(FILE_PATH)).
 
 # TODO 5: Define helper functions for the menu actions (or structure them cleanly):
@@ -62,3 +54,17 @@ class Product:
     @classmethod
     def from_dict(cls, data):
         return cls(data["name"], data["price"], data["quantity"], data["category"])
+
+def save_inventory(filepath, products):
+    data = [product.to_dict() for product in products]
+    with open(filepath, "w") as file:
+        json.dump(data, file, indent=4)
+
+def load_inventory(filepath):
+    try:
+        with open(filepath, "r") as file:
+            data = json.load(file)
+            return [Product.from_dict(item) for item in data]
+        
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
