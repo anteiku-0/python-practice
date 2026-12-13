@@ -1,4 +1,6 @@
 # CLI Inventory & Stock Manager (OOP + JSON Persistence)
+import json
+from pathlib import Path
 
 # TODO 1: Import the required modules: json and Path (from pathlib).
 # Define FILE_PATH pointing to "inventory.json" in the same directory as this script
@@ -45,3 +47,35 @@
 # 6. Quit
 # Make sure to call save_inventory(FILE_PATH, inventory) whenever a product is
 # added, restocked, or sold.
+
+FILE_PATH = Path(__file__).with_name("inventory.json") # Anchor inventory.json in the same folder as this script (__file__), regardless of terminal working directory
+
+class Product:
+    def __init__(self, name, price, quantity, category="General"):
+        self.name = name.strip().title()
+        self.price = float(price)
+        self.quantity = int(quantity)
+        self.category = category.strip().title()
+
+    def restock(self, amount):
+        if amount > 0:
+            self.quantity += amount
+
+    def sell(self, amount):
+        if amount <= 0 or amount > self.quantity:
+            return False
+        else:
+            self.quantity -= amount
+            return True
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "price": self.price,
+            "quantity": self.quantity,
+            "category": self.category
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["name"], data["price"], data["quantity"], data["category"])
